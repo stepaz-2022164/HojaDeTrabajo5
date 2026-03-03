@@ -1,6 +1,6 @@
 import statistics
 from core.simulacion import correrSimulacion
-# from utils.graficador import generarGraficas
+from utils.graficador import generarGraficas
 
 def ejecutarEscenario(nombreEscenario, intervalos, listaProcesos, capacidadRam, velocidadCpu, numCpus):
     print(f"\n{'='*50}")
@@ -32,33 +32,33 @@ def ejecutarEscenario(nombreEscenario, intervalos, listaProcesos, capacidadRam, 
         
     return resultadosEscenario
 
-if __name__ == "__main__":
-    listaProcesos = [25, 50, 100, 150, 200]
-    intervalos = [10, 5, 1]
+listaProcesos = [25, 50, 100, 150, 200]
+intervalos = [10, 5, 1]
     
-    datosCompletos = {}
+datosCompletos = {}
 
-    datosCompletos["Caso Base"] = ejecutarEscenario(
-        "Caso Base (RAM=100, Vel=3, CPU=1)", 
-        intervalos, listaProcesos, 
-        capacidadRam=100, velocidadCpu=3, numCpus=1
-    )
+datosCompletos["Caso Base"] = ejecutarEscenario(
+    "Caso Base (RAM=100, Vel=3, CPU=1)", 
+    intervalos, listaProcesos, 
+    capacidadRam=100, velocidadCpu=3, numCpus=1
+)
     
-    datosCompletos["Estrategia A - RAM 200"] = ejecutarEscenario(
-        "Estrategia A (RAM=200, Vel=3, CPU=1)", 
-        intervalos, listaProcesos, 
-        capacidadRam=200, velocidadCpu=3, numCpus=1
-    )
+datosCompletos["Estrategia A - RAM 200"] = ejecutarEscenario(
+    "Estrategia A (RAM=200, Vel=3, CPU=1)", 
+    intervalos, listaProcesos, 
+    capacidadRam=200, velocidadCpu=3, numCpus=1
+)
     
-    datosCompletos["Estrategia B - CPU Rápido"] = ejecutarEscenario(
-        "Estrategia B (RAM=100, Vel=6, CPU=1)", 
-        intervalos, listaProcesos, 
-        capacidadRam=100, velocidadCpu=6, numCpus=1
-    )
+datosCompletos["Estrategia B - CPU Rápido"] = ejecutarEscenario(
+    "Estrategia B (RAM=100, Vel=6, CPU=1)", 
+    intervalos, listaProcesos, 
+    capacidadRam=100, velocidadCpu=6, numCpus=1
+)
     
-    datosCompletos["Estrategia C - 2 CPUs"] = ejecutarEscenario(
-        "Estrategia C (RAM=100, Vel=3, CPU=2)", 
-        intervalos, listaProcesos, 
-        capacidadRam=100, velocidadCpu=3, numCpus=2
-    )
-    
+datosCompletos["Estrategia C - 2 CPUs"] = ejecutarEscenario(
+    "Estrategia C (RAM=100, Vel=3, CPU=2)", 
+    intervalos, listaProcesos, 
+    capacidadRam=100, velocidadCpu=3, numCpus=2
+)
+
+generarGraficas(listaProcesos, intervalos, datosCompletos)
